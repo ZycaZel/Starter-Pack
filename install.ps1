@@ -5,12 +5,16 @@
 #   .\install.ps1 -DryRun              # print what would happen, change nothing
 # If scripts are blocked:  powershell -ExecutionPolicy Bypass -File .\install.ps1
 param(
-  [ValidateSet('core','dev','builder','lab')][string[]]$Packs = @('core','dev'),
+  [string[]]$Packs = @('core','dev'),
   [switch]$All,
   [switch]$DryRun
 )
 $ErrorActionPreference = 'Continue'
 if ($All) { $Packs = @('core','dev','builder','lab') }
+# 'powershell -File' hands "builder,lab" over as one string, so split on commas and spaces ourselves.
+$Packs = @($Packs | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ } | ForEach-Object { $_.ToLower() })
+$bad = @($Packs | Where-Object { @('core','dev','builder','lab') -notcontains $_ })
+if ($bad.Count) { Write-Host "Unknown pack: $($bad -join ', '). Choose from: core, dev, builder, lab" -ForegroundColor Red; exit 1 }
 
 $KitDir = $PSScriptRoot
 $LabDir = if ($env:CLAUDE_LAB_DIR) { $env:CLAUDE_LAB_DIR } else { Join-Path $HOME 'claude-lab' }
