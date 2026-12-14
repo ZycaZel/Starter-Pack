@@ -4,6 +4,7 @@ Installs the useful parts of Anthropic's five public repos into your own Claude 
 plugin system, so everything stays updatable (`claude plugin marketplace update`).
 
 ```bash
+git clone https://github.com/ZycaZel/Starter-Pack.git && cd Starter-Pack
 ./install.sh            # core + dev (recommended)
 ./install.sh --all      # + builder + lab
 ./install.sh --dry-run  # show the commands, change nothing
@@ -18,3 +19,5 @@ plugin system, so everything stays updatable (`claude plugin marketplace update`
 
 It also installs `templates/CLAUDE.md` as `~/.claude/CLAUDE.md` if you have none (never overwrites).
 Re-running is safe. Tested on Claude Code 2.1.346: all 11 plugins installed and enabled.
+
+Needs git and Claude Code (`curl -fsSL https://claude.ai/install.sh | bash`). `guide.html` is the illustrated guide: open it in a browser.
