@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 
 <section class="band" id="script" style="background:var(--card)"><div class="wrap">
 <h2>The full installer</h2>
-<p>Save it as <code>install.sh</code>, then run <code>bash install.sh</code>, or <code>bash install.sh --all</code> for every pack. It is safe to run again, and it never overwrites an existing <code>~/.claude/CLAUDE.md</code>. Add <code>--dry-run</code> to see the commands first.</p>
+<p>Easiest: clone <a href="https://github.com/ZycaZel/Starter-Pack">github.com/ZycaZel/Starter-Pack</a>. On Windows run <code>powershell -ExecutionPolicy Bypass -File .\install.ps1</code> from it. On macOS or Linux, save this as <code>install.sh</code> and run <code>bash install.sh</code>, or <code>bash install.sh --all</code> for every pack. It is safe to run again, and it never overwrites an existing <code>~/.claude/CLAUDE.md</code>. Add <code>--dry-run</code> to see the commands first.</p>
 <details><summary>Show install.sh</summary>
 <div class="term"><button class="copy" id="copy2">Copy</button><pre id="sh">#!/usr/bin/env bash
 # Claude Starter Kit: installs the useful parts of Anthropic&#x27;s public repos into Claude Code.
@@ -263,9 +263,9 @@ function render(){
  const on=packs.filter(p=>p.on), pl=on.flatMap(p=>p.p), lab=on.some(p=>p.id==='lab');
  const L=[];
  if(mode==='cli'){
-  L.push('<span class="c"># needs Claude Code: curl -fsSL https://claude.ai/install.sh | bash</span>');
+  L.push('<span class="c"># works in bash, zsh and PowerShell. Needs Claude Code:</span>','<span class="c">#   macOS/Linux: curl -fsSL https://claude.ai/install.sh | bash</span>','<span class="c">#   Windows:     irm https://claude.ai/install.ps1 | iex</span>');
   if(pl.length){L.push('claude plugin marketplace add anthropics/skills','claude plugin marketplace add anthropics/claude-code');pl.forEach(x=>L.push('claude plugin install '+x));}
-  if(lab){L.push('','mkdir -p ~/claude-lab && cd ~/claude-lab');['anthropic-cookbook','claude-quickstarts','courses'].forEach(r=>L.push(`git clone --depth 1 https://github.com/anthropics/${r}.git`));}
+  if(lab){L.push('','mkdir -p ~/claude-lab; cd ~/claude-lab');['anthropic-cookbook','claude-quickstarts','courses'].forEach(r=>L.push(`git clone --depth 1 https://github.com/anthropics/${r}.git`));}
   if(pl.length)L.push('','<span class="c"># later, to update everything:</span>','claude plugin marketplace update');
  }else{
   L.push('<span class="c"># type these into a Claude Code session, then restart it</span>');
